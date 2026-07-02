@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Health Monitor</title>
+</head>
+<body style="text-align:center;font-family:Arial;background:#111;color:white;">
+
+<h1>💻 Server Health Monitor</h1>
+
+<h3>CPU: <span id="cpu">0</span>%</h3>
+<h3>RAM: <span id="ram">0</span>%</h3>
+<h3>Disk: <span id="disk">0</span>%</h3>
+
+<script>
+async function loadData(){
+    const res = await fetch('/data');
+    const data = await res.json();
+
+    document.getElementById("cpu").innerText = data.cpu;
+    document.getElementById("ram").innerText = data.ram;
+    document.getElementById("disk").innerText = data.disk;
+}
+
+setInterval(loadData, 2000);
+loadData();
+</script>
+
+</body>
+</html>
